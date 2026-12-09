@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>სიცოცხლის ხანგრძლივობა მსოფლიოში | მონაცემთა ვიზუალიზაცია</title>
+    <style> 
+        * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans Georgian', sans-serif;
+    background-color: #f4f7f9;
+    color: #2c3e50;
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header სტილი */
+.hero {
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #ffffff;
+    padding: 70px 0;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: rgba(255, 255, 255, 0.15);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 2.3rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    max-width: 720px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+    color: #d1e0e8;
+    font-weight: 300;
+}
+
+/* შესავალი ბარათი */
+.intro-card {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 35px;
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.intro-text {
+    flex: 1.2;
+}
+
+.intro-text h2 {
+    color: #1a365d;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.intro-text p {
+    margin-bottom: 15px;
+    color: #4a5568;
+}
+
+.intro-image {
+    flex: 1;
+}
+
+.intro-image img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.caption {
+    display: block;
+    font-size: 0.8rem;
+    color: #718096;
+    margin-top: 8px;
+    text-align: center;
+}
+
+/* ვიზუალიზაციის სექციები */
+.viz-section {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 35px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    margin-bottom: 40px;
+}
+
+.viz-header {
+    margin-bottom: 25px;
+    border-left: 4px solid #2b6cb0;
+    padding-left: 15px;
+}
+
+.viz-header h2 {
+    font-size: 1.45rem;
+    color: #1a365d;
+    margin-bottom: 8px;
+}
+
+.viz-header p {
+    color: #4a5568;
+    font-size: 0.98rem;
+}
+
+.viz-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.viz-container iframe {
+    width: 100%;
+    height: 550px;
+    display: block;
+}
+
+/* ორი ქარდის სექცია */
+.highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 25px;
+}
+
+.card-body h3 {
+    color: #1a365d;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.card-body p {
+    color: #4a5568;
+    font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+    background-color: #1a202c;
+    color: #cbd5e0;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #63b3ed;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+footer .small {
+    font-size: 0.85rem;
+    color: #718096;
+    margin-top: 6px;
+}
+
+/* მობილური ვერსიის ადაპტაცია */
+@media (max-width: 768px) {
+    .intro-card {
+        flex-direction: column;
+    }
+
+    .highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 1.75rem;
+    }
+
+    .viz-container iframe {
+        height: 450px;
+    }
+}
+    </style>
+    <link rel="stylesheet" href="style.css">
+    <!-- ქართული ფონტის შემოტანა Google Fonts-დან -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- მთავარი ბანერი (Header) -->
+    <header class="hero">
+        <div class="container">
+            <span class="badge">Our World in Data • ანალიტიკა</span>
+            <h1>სიცოცხლის მოსალოდნელი ხანგრძლივობა მსოფლიოში</h1>
+            <p class="subtitle">როგორ შეიცვალა ადამიანის სიცოცხლის ხანგრძლივობა საუკუნეების განმავლობაში და რა ფაქტორები განაპირობებს ამ გლობალურ პროგრესს.</p>
+        </div>
+    </header>
+
+    <!-- ძირითადი კონტენტი -->
+    <main class="container">
+
+        <!-- შესავალი სექცია ფოტოთი -->
+        <section class="intro-card">
+            <div class="intro-text">
+                <h2>ისტორიული ნახტომი კაცობრიობის ისტორიაში</h2>
+                <p>
+                    მე-19 საუკუნემდე მსოფლიოს არცერთ რეგიონში სიცოცხლის საშუალო ხანგრძლივობა 40 წელს არ აღემატებოდა. 
+                    მაღალი ბავშვთა სიკვდილიანობა, ინფექციური დაავადებები და საკვების დეფიციტი მთავარი დამაბრკოლებელი ფაქტორები იყო.
+                </p>
+                <p>
+                    მედიცინის განვითარებამ, ვაქცინაციამ, სანიტარული პირობების გაუმჯობესებამ და ცხოვრების დონის ზრდამ 
+                    უკანასკნელ ორ საუკუნეში გლობალური მაჩვენებელი თითქმის გააორმაგა.
+                </p>
+            </div>
+            <div class="intro-image">
+                <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" alt="ჯანდაცვა და მედიცინა">
+                <span class="caption">თანამედროვე მედიცინა და ჯანდაცვის ხელმისაწვდომობა პროგრესის მთავარი მამოძრავებელია.</span>
+            </div>
+        </section>
+
+        <!-- პირველი ვიზუალიზაციის სექცია -->
+        <section class="viz-section">
+            <div class="viz-header">
+                <h2>1. გლობალური დინამიკა და შედარებითი ანალიზი</h2>
+                <p>
+                    ქვემოთ მოცემულ ინტერაქტიულ გრაფიკზე შეგიძლიათ დააკვირდეთ სხვადასხვა ქვეყნისა და რეგიონის მონაცემებს. 
+                    მიიტანეთ მაუსი სასურველ წერტილთან დეტალური სტატისტიკის სანახავად.
+                </p>
+            </div>
+            
+            <div class="viz-container">
+                <iframe src="https://flo.uri.sh/visualisation/31197350/embed" 
+                        title="Flourish ვიზუალიზაცია 1" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+        <!-- საინფორმაციო ბარათები ფოტოებით -->
+        <section class="highlights">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80" alt="მეცნიერება">
+                <div class="card-body">
+                    <h3>მედიცინა და ვაქცინაცია</h3>
+                    <p>ანტიბიოტიკებისა და ვაქცინების აღმოჩენამ მილიონობით ადამიანის სიცოცხლე გადაარჩინა ადრეულ ასაკში.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=600&q=80" alt="ჯანსაღი კვება">
+                <div class="card-body">
+                    <h3>ცხოვრების ხარისხი</h3>
+                    <p>სუფთა სასმელ წყალზე წვდომამ და გაუმჯობესებულმა კვებამ მნიშვნელოვნად შეამცირა ქრონიკული დაავადებები.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- მეორე ვიზუალიზაციის სექცია -->
+        <section class="viz-section">
+            <div class="viz-header">
+                <h2>2. დეტალური სტატისტიკა და ტენდენციები</h2>
+                <p>
+                    მეორე ვიზუალიზაცია გვიჩვენებს ქვეყნებს შორის არსებულ სხვაობებსა და იმას, თუ რამდენად სწრაფად 
+                    მცირდება უთანასწორობა განვითარებულ და განვითარებად ქვეყნებს შორის.
+                </p>
+            </div>
+
+            <div class="viz-container">
+                <iframe src="https://flo.uri.sh/visualisation/31195075/embed" 
+                        title="Flourish ვიზუალიზაცია 2" 
+                        frameborder="0" 
+                        scrolling="no" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ქვედა კოლონტიტული (Footer) -->
+    <footer>
+        <div class="container">
+            <p>მონაცემთა წყარო: <a href="https://ourworldindata.org/grapher/life-expectancy" target="_blank">Our World in Data — Life Expectancy</a></p>
+            <p class="small">ვიზუალიზაციები მომზადებულია Flourish Studio-ს გამოყენებით.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
